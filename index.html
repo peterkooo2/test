@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does a website actually know about you?</title>
+<meta name="description" content="An educational page that shows you exactly what your browser reveals — and nothing is sent anywhere unless you tick the consent box.">
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c2230; --line:#283041;
+    --text:#e6edf3; --muted:#9aa7b4; --accent:#7ee787; --warn:#ffa657; --bad:#ff7b72;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:32px 20px 80px}
+  h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+  h2{font-size:19px;margin:34px 0 12px}
+  p.lede{color:var(--muted);margin:0 0 18px;max-width:62ch}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;
+    background:rgba(126,231,135,.1);color:var(--accent);border:1px solid rgba(126,231,135,.3);
+    padding:6px 12px;border-radius:999px;margin-bottom:22px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:11px 16px;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;width:38%;font-size:13.5px}
+  tr:last-child td,tr:last-child th{border-bottom:none}
+  td{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+  td.empty{color:var(--muted);font-style:italic;font-family:inherit}
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:8px}
+  .nope{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px}
+  .nope b{color:var(--bad);display:block;margin-bottom:4px;font-size:13.5px}
+  .nope span{color:var(--muted)}
+  form.consent{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:10px}
+  label.cb{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;cursor:pointer}
+  label.cb input{margin-top:3px;width:17px;height:17px;accent-color:#2f81f7;flex:0 0 auto}
+  button{margin-top:16px;background:#238636;color:#fff;border:0;border-radius:9px;
+    padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+  button:disabled{background:#30363d;color:#7d8590;cursor:not-allowed}
+  button:not(:disabled):hover{background:#2ea043}
+  #status{margin-top:12px;font-size:14px;min-height:20px;color:var(--muted)}
+  #status.ok{color:var(--accent)} #status.err{color:var(--bad)}
+  details{margin-top:14px;font-size:14px;color:var(--muted)}
+  summary{cursor:pointer;color:var(--text)}
+  pre{background:#0b0e13;border:1px solid var(--line);border-radius:10px;padding:12px;
+    overflow:auto;font-size:12.5px;color:#c9d1d9}
+  footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>What does a website actually know about you?</h1>
+  <p class="lede">
+    Every page you open receives a small identity card from your browser. This page shows you
+    that card — <strong>rendered locally, in your own browser</strong>. Nothing below is
+    transmitted anywhere unless you personally tick the consent box and press send.
+  </p>
+  <div class="badge">🔒 No data leaves this page automatically</div>
+
+  <h2>1. What this page can see right now</h2>
+  <div class="card">
+    <table id="facts"><tbody></tbody></table>
+  </div>
+
+  <h2>2. What a website <em>cannot</em> see</h2>
+  <p class="lede" style="margin-bottom:6px">This is the important part — the reason a random link can't "hack your PC":</p>
+  <div class="grid">
+    <div class="nope"><b>Your files or folders</b><span>No page can list or read them without you picking a file yourself.</span></div>
+    <div class="nope"><b>Installed programs</b><span>Not exposed. Only the browser's own version is visible.</span></div>
+    <div class="nope"><b>Passwords &amp; cookies of other sites</b><span>Blocked by the same-origin policy. That is the entire point of it.</span></div>
+    <div class="nope"><b>Your MAC address / hostname</b><span>Never sent. Only the public IP your router uses.</span></div>
+    <div class="nope"><b>Webcam, mic, screen</b><span>Requires an explicit permission prompt you must accept.</span></div>
+    <div class="nope"><b>Exact OS build / serial number</b><span>The browser reports a coarse platform string, nothing more.</span></div>
+  </div>
+
+  <h2>3. Optional: send this report to the project owner</h2>
+  <p class="lede" style="margin-bottom:6px">
+    This is the part that makes it a “link that reports back”. It only works if you
+    <strong>opt in</strong> — which is exactly how it has to work in a real school project:
+    informed consent, in writing, before any data is collected.
+  </p>
+  <form class="consent" id="form">
+    <label class="cb">
+      <input type="checkbox" id="agree">
+      <span>I understand this sends the information shown in section 1 (plus a timestamp) to the
+      owner of this project, and I agree to that. It is used only to demonstrate what browsers
+      reveal and will be deleted afterwards.</span>
+    </label>
+    <button type="button" id="send" disabled>Send my report</button>
+    <div id="status"></div>
+    <details>
+      <summary>Show the exact JSON that would be sent</summary>
+      <pre id="preview">tick the box to generate the preview</pre>
+    </details>
+  </form>
+
+  <footer>
+    Educational demo · no cookies · no third-party scripts · source is one HTML file you can read.
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ── CONFIG ───────────────────────────────────────────────────────────────
+     Paste your deployed Cloudflare Worker URL here (see README).
+     While it is empty, the send button stays disabled — safe by default.      */
+  const COLLECT_URL = "";
+
+  const facts = [];
+  const add = (k, v) => facts.push([k, v]);
+
+  const nav  = navigator;
+  const uad  = nav.userAgentData || null;
+
+  add("User agent", nav.userAgent);
+  add("Platform", (uad && uad.platform) || nav.platform || "not reported");
+  const isMobile = uad ? uad.mobile : ("ontouchstart" in window);
+  add("Mobile", isMobile ? "yes" : "no");
+  add("Language", (nav.languages && nav.languages.join(", ")) || nav.language);
+  add("Timezone", Intl.DateTimeFormat().resolvedOptions().timeZone);
+  add("Local time", new Date().toString());
+  add("Screen", `${screen.width} × ${screen.height} @ ${screen.colorDepth}-bit`);
+  add("Window", `${innerWidth} × ${innerHeight}`);
+  add("Pixel ratio", String(devicePixelRatio));
+  add("CPU threads", String(nav.hardwareConcurrency || "not reported"));
+  if ("deviceMemory" in nav) add("Device memory", nav.deviceMemory + " GB (approx.)");
+  add("Touch points", String(nav.maxTouchPoints));
+  add("Cookies enabled", String(nav.cookieEnabled));
+
+  // GPU / renderer string — the most "fingerprintable" value a page gets.
+  try {
+    const gl = document.createElement("canvas").getContext("webgl");
+    const dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
+    if (dbg) {
+      add("GPU vendor", gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) || "unknown");
+      add("GPU renderer", gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "unknown");
+    } else add("GPU", "not exposed by this browser");
+  } catch { add("GPU", "blocked"); }
+
+  if ("getBattery" in nav) {
+    nav.getBattery().then(b => {
+      add("Battery", Math.round(b.level * 100) + "%" + (b.charging ? " (charging)" : ""));
+      render();
+    }).catch(() => {});
+  }
+
+  // Public IP — the only field that needs a server, asked from a public API.
+  fetch("https://ipwho.is/?fields=ip,country,city,connection").then(r => r.json()).then(d => {
+    if (d && d.success !== false && d.ip) {
+      add("Public IP", d.ip);
+      add("Approx. location", [d.city, d.country].filter(Boolean).join(", ") + " (from IP)");
+    } else add("Public IP", "lookup unavailable");
+    render();
+  }).catch(() => { add("Public IP", "lookup unavailable"); render(); });
+
+  const tbody = document.querySelector("#facts tbody");
+  function render() {
+    tbody.innerHTML = facts.map(([k, v]) =>
+      `<tr><th>${esc(k)}</th><td>${esc(v ?? "—")}</td></tr>`).join("");
+  }
+  const esc = s => String(s).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  render();
+
+  /* ── consent-gated submission ─────────────────────────────────────────── */
+  const agree = document.getElementById("agree");
+  const send  = document.getElementById("send");
+  const status = document.getElementById("status");
+  const preview = document.getElementById("preview");
+
+  function payload() {
+    const o = { collectedAt: new Date().toISOString(), page: location.href, fields: {} };
+    for (const [k, v] of facts) o.fields[k] = v;
+    return o;
+  }
+
+  function refresh() {
+    const on = agree.checked;
+    send.disabled = !on || !COLLECT_URL;
+    if (!on) { status.textContent = ""; preview.textContent = "tick the box to generate the preview"; return; }
+    preview.textContent = JSON.stringify(payload(), null, 2);
+    if (!COLLECT_URL) status.textContent = "Demo mode: no collector URL configured in this page, so nothing can be sent.";
+    else status.textContent = "";
+  }
+  agree.addEventListener("change", refresh);
+
+  send.addEventListener("click", async () => {
+    if (!agree.checked || !COLLECT_URL) return;
+    send.disabled = true;
+    status.className = "";
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch(COLLECT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload()),
+        mode: "cors"
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      status.className = "ok";
+      status.textContent = "Sent ✔ — thank you. Your report was stored and nothing else was collected.";
+      preview.textContent = "sent at " + new Date().toLocaleTimeString();
+    } catch (e) {
+      status.className = "err";
+      status.textContent = "Could not send: " + e.message + " (the collector may be offline)";
+      send.disabled = false;
+    }
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
